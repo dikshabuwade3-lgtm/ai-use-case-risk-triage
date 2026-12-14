@@ -1,6 +1,8 @@
-# Can a retrieval-based assistant classify AI use cases under the EU AI Act?
+# AI Use-Case Risk Triage Assistant (EU AI Act RAG evaluation)
 
-A proof of concept for a compliance assistant that maps a described AI use case to its EU AI Act risk category, the company's role and the articles that apply. Three retrieval designs were built and evaluated on 40 synthetic test cases.
+A proof of concept (POC) for product managers, business leaders and AI governance teams. The assistant takes a list of proposed AI use cases and classifies each one under the EU AI Act in a single run. For each use case it returns the risk level, the kind of stakeholder the company is under the Act (provider, deployer or both) and the articles that apply. This proof of concept tests which of three retrieval designs gives the most accurate results.
+
+**Question:** can a retrieval-based assistant classify AI use cases under the EU AI Act accurately enough to support governance review?
 
 ## At a glance
 
@@ -47,22 +49,6 @@ The 40 cases cover 8 types:
 
 ## Approach
 
-```
-Use case description
-      |
-      v
-Search the AI Act (886 chunks: articles, paragraphs, points, annex points)
-      |-- Baseline: vector search, top 8 chunks
-      |-- Reranked: vector search top 30, cross-encoder reorders, top 8 chunks
-      |-- Hybrid rewrite: language model rewrites the use case into AI Act terms,
-      |   keyword search (BM25) + vector search on the rewrite, merged to top 30,
-      |   cross-encoder reorders, top 8 chunks
-      v
-Language model classifies the case using only the retrieved chunks
-(category, role, cited articles, out-of-scope flag, short reasoning)
-      v
-Scoring against the test set + an independent language-model judge
-```
 ![How the evaluation works](process_design.png)
 
 | Component | Choice |
@@ -163,7 +149,8 @@ For an AI governance team considering this kind of assistant:
 
 ## Limitations and next steps
 
-- **Zero-cost stack.** Results reflect small, free models on CPU hardware. Larger embedding and reranker models, a stronger classifier or a managed search service may raise absolute scores. This was not tested. The test set, scoring, judge check and significance tests work unchanged with any model, so the same evaluation can compare paid options before a team commits budget.- **Small, synthetic test set.** 40 cases written for this analysis. Real intake descriptions are longer and less tidy. A larger set built from real (anonymised) cases would give tighter estimates.
+- **Zero-cost stack.** Results reflect small, free models on CPU hardware. Larger embedding and reranker models, a stronger classifier or a managed search service may raise absolute scores. This was not tested. The test set, scoring, judge check and significance tests work unchanged with any model, so the same evaluation can compare paid options before a team commits budget.
+- **Small, synthetic test set.** 40 cases written for this analysis. Real intake descriptions are longer and less tidy. A larger set built from real (anonymised) cases would give tighter estimates.
 - **The hybrid rewrite design was chosen after studying failures on the same 40 cases.** Its results are not an independent test. A new set of cases would give a fair estimate.
 - **Correct answers reviewed by the author, not by a lawyer.** Some cases depend on interpretation (for example the Art 6(3) exception and profiling).
 - **Corpus is the consolidated regulation only.** Recitals and Commission guidelines, which help settle grey-area cases, were not included.
@@ -194,8 +181,8 @@ A full run makes about 160 Gemini calls and 120 judge calls. It takes about 45 t
 ## Repository structure
 
 ```
-process_design.png
 README.md
+process_design.png
 requirements.txt
 notebooks/
   01_rag_pipeline_and_evaluation.ipynb
