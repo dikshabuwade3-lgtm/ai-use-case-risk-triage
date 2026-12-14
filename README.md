@@ -1,6 +1,6 @@
 # AI Use-Case Risk Triage Assistant (EU AI Act RAG evaluation)
 
-A proof of concept (POC) for product managers, business leaders and AI governance teams. The assistant takes a list of proposed AI use cases and classifies each one under the EU AI Act in a single run. For each use case it returns the risk level, the kind of stakeholder the company is under the Act (provider, deployer or both) and the articles that apply. This proof of concept tests which of three retrieval designs gives the most accurate results.
+A proof of concept (POC) for AI strategists, product managers, business leaders and AI governance teams. The assistant takes a list of proposed AI use cases and classifies each one under the EU AI Act in a single run. For each use case it returns the risk level, the kind of stakeholder the company is under the Act (provider, deployer or both) and the articles that apply. This proof of concept tests which of three retrieval designs gives the most accurate results.
 
 **Question:** can a retrieval-based assistant classify AI use cases under the EU AI Act accurately enough to support governance review?
 
